@@ -1,0 +1,195 @@
+You are an expert C++17 developer.  
+Generate a menu-driven, console-based multi-file C++ project  with the following specifications:
+
+ Project Structure
+Diagnostic.h / Diagnostic.cpp 
+  - Define a Diagnostic class with fields: id, type, value.  
+  - Supported types: "RPM", "EngineLoad", "CoolantTemp".  
+
+- Car.h / Car.cpp  
+  - A Car class that stores diagnostics for one car.  
+  - Computes a performance score:
+    
+    score = 100 - (rpm/100 + engineLoad*0.5 + (coolantTemp-90)*2)
+   
+  - Detect missing diagnostics and print: `"Sensor Failure Detected"`.  
+
+- GarageMonitor.h / GarageMonitor.cpp  
+  - Manages multiple Car objects.  
+  - Uses std::thread to simulate real-time diagnostic updates (randomized changes to RPM, EngineLoad, CoolantTemp).  
+  - Uses std::mutex to synchronize when aggregating car health.  
+  - Detect and print alerts:
+  - If score < 40 → "Severe Engine Stress".  
+
+main.cpp 
+  Implements a menu-driven console interface. Menu options:
+  
+    1. Load diagnostics from CSV file
+    2. Display all cars & performance scores
+    3. Run monitoring in single-thread mode
+    4. Run monitoring in multi-thread mode
+    5. Exit
+ 
+  - Input validation for menu choices.
+  - Keeps looping until user selects Exit.
+  - When running options 3 & 4:
+    - Compare performance of single-thread vs multi-thread monitoring.
+    - Print execution time difference.
+
+Requirements
+- Console-based only (no GUI). Use std::cout and std::cin.  
+- Exception handling for invalid input and missing data.  
+- Thread-safety with std::mutex.  
+- **Clean OOP design** across multiple files.  
+- Print clear logs & alerts to console:
+  - When CSV is loaded.  
+  - When cars are updated.  
+  - When alerts are detected.  
+
+Deliverables
+1. Full code for each .h and .cpp file.  
+2. A sample diagnostics.csv.  
+3. Instructions in comments for compiling & running (using g++).  
+4. Example console menu interaction output showing logs, alerts, and performance comparison.  
+5. Comments explaining the design decisions and threading approach.  
+
+
+
+You are an expert C++17 developer.  
+Extend the **console-based multi-file Garage Monitor project** with **unit testing using <cassert>** and generate documentation.
+
+Unit & Integration Testing
+- Create a separate file: tests.cpp.
+- Use only <cassert> for test cases.
+- Each test should print a message before running, and confirm "PASS" after success.
+- If an assertion fails, the program should terminate with an error.
+
+Implement the following tests:
+
+1. Car with rpm=6500, load=95, temp=120  
+    Score must be < 40  
+    Must trigger "Severe Engine Stress".
+
+2. Car missing CoolantTemp diagnostic  
+    Must trigger "Sensor Failure Detected".
+
+3. Garage with 2 cars: one with score=70, one with score=30  
+    Average score must compute to 50.
+
+4. Boundary case: Car with exactly score=40  
+    Must not trigger "Severe Engine Stress".
+
+5. Empty CSV input file  
+  Must throw an exception when loading diagnostics.
+
+- Use functions like testCarSevereStress(), testSensorFailure(), etc. in tests.cpp.  
+- Main function in `tests.cpp` should call all test functions sequentially.
+
+ Documentation (README.md)
+Generate a `README.md` file with the following sections:
+
+1.Introduction 
+   - Short description of the Garage Monitor System.  
+   - Purpose: simulate car diagnostics, detect engine stress, test single vs multi-thread performance.  
+
+2. Explanation of Classes & Functions  
+   - Diagnostic class (fields, purpose).  
+   - Car class (stores diagnostics, computes score, detects issues).  
+   - GarageMonitor (multi-car management, threading, mutex usage).  
+   - main.cpp (menu-driven interface, CSV loading, single vs multi-thread comparison).  
+
+3. Sample Input/Output  
+   - Example CSV input.  
+   - Example console menu interaction.  
+   - Example unit test outputs with <cassert>.  
+
+ Deliverables
+1. tests.cpp file containing all cassert-based test cases.  
+2. README.md with introduction, class/function explanations, and sample inputs/outputs.  
+3. Instructions in README on how to compile the project and run the tests inside VS Code using g++.
+
+
+
+2.Code Refactoring and Review
+
+
+You are an expert C++17 developer.  
+I have the following messy AI-generated code (all inside main.cpp):
+
+cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    vector<int> rpm = {6500, 3000};
+    vector<int> load = {95, 40};
+    vector<int> temp = {120, 85};
+    for (int i = 0; i < 2; i++) {
+        int score = 100 - (rpm[i]/100 + load[i]*0.5 + (temp[i]-90)*2);
+        cout << "Car " << i << " score=" << score << endl;
+        if (score < 40) cout << "ALERT" << endl;
+    }
+}
+
+Code Review
+
+Identify issues such as:
+
+No OOP (all logic in main)
+
+Repeated logic
+
+No input validation
+
+Magic numbers
+
+Hardcoding values
+
+Refactor into OOP
+
+Create separate classes:
+
+class Diagnostic { … }
+
+class Car { … }
+
+class GarageMonitor { … }
+
+Move logic into appropriate classes.
+
+Use encapsulation, constructors, and const correctness.
+
+Add exception handling for invalid data.
+
+CSV Input
+
+Replace hardcoded values with CSV input parsing.
+
+Implement robust error handling:
+
+Empty file
+
+Malformed rows
+
+Missing diagnostics
+
+Example CSV:
+
+Car1, RPM, 6500
+Car1, CoolantTemp, 120
+Car2, EngineLoad, 95
+
+
+Output
+
+Compute performance scores per car:
+
+score = 100 - (rpm/100 + engineLoad*0.5 + (coolantTemp-90)*2)
+
+
+Print alerts if:
+
+Score < 40 → "ALERT: Severe Engine Stress"
+
+Missing diagnostic → "Sensor Failure Detected"
+

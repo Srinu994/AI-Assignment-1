@@ -1,0 +1,10 @@
+CarId,Type,Value
+CarA,RPM,2500
+CarA,EngineLoad,60
+CarA,CoolantTemp,95
+CarB,RPM,3200
+CarB,EngineLoad,80
+CarB,CoolantTemp,105
+CarC,RPM,1500
+CarC,EngineLoad,40
+CarC,CoolantTemp,88
